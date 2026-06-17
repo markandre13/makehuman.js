@@ -30,12 +30,13 @@ import { deg2rad } from 'gl/algorithms/deg2rad'
 import { RenderMesh } from 'render/RenderMesh'
 import { prepareCanvas, prepareViewport } from 'render/util'
 import { UpdateManager } from 'UpdateManager'
+import { trianglesToFlatTriangles } from 'gl/algorithms/trianglesToFlatTriangles'
 
 interface PickMesh {
     flat: FlatMesh
     indicesAllPoints: IndexBuffer
     indicesAllEdges: IndexBuffer
-    vertices: VertexBuffer
+    vertices: VertexBuffer // points to draw the vertices
     pickColors: PickColorBuffer
     selectionColors: SelectionColorBuffer
 }
@@ -137,6 +138,7 @@ export class MorphRenderer extends RenderHandler {
             this.initPickMeshes(app, view)
         }
 
+        // to the update but do the rendering here
         if (this.app.updateManager.updateFromLocalSettingsWithoutGL()) {
             this.needToUpdateMHMesh = true
             this.needToCalculateDistance = true
@@ -144,7 +146,7 @@ export class MorphRenderer extends RenderHandler {
         }
 
         if (this.needToUpdateMHMesh) {
-            console.log("DEBUG 0")
+            // update MH vertex buffer
             this.pickMeshes[MH_MESH].vertices.update(app.humanMesh.vertexRigged)
             this.pickMeshes[MH_MESH].flat.update()
             this.needToUpdateMHMesh = false
@@ -152,7 +154,6 @@ export class MorphRenderer extends RenderHandler {
 
         // calculateDistance projects the MH mesh onto the arkit mesh
         if (this.needToCalculateDistance && (this.model.showMapping.value || this.model.showAnimation.value)) {
-            // console.log("DEBUG 1")
             this.calculateDistance(gl)
             this.needToCalculateDistance = false
         }
@@ -201,15 +202,44 @@ export class MorphRenderer extends RenderHandler {
         // return
 
         const { projectionMatrix, modelViewMatrix, normalMatrix } = view.prepare()
-        // console.log(shaderShadedMono)
         shaderShadedMono.init(gl, projectionMatrix, modelViewMatrix, normalMatrix)
         gl.depthMask(true)
         const alpha = 0.25
+       
+        const arkitMesh: PickMesh = { ... this.pickMeshes[AR_MESH]}
+
+        // this whole things needs cleaning up...
+        // make it more modular so that it's easier to run more experiments
+        // to to come up with all possibilities, then create an architecture for it
+        // 3 ir 4 views
+        // editor to adjust MH mesh | mhview (one blendshape) | arview (one blendshape) | (animated all blendshapes)
+        // for each mesh:
+        // [ ] show vertices
+        // [ ] smooth shading/flat shading/weights
+        // [ ] transparent
+        // + option mark all point affected by blendshape
+        // + checkbox to animate blendshape weight changes
+        if (this.model.blendshape.value !== Blendshape.neutral) {
+            const ak = di.get(ARKitBlendshapeMesh)
+
+            // this updates the drawn vertices
+            const neutral = ak.getNeutral()
+            const xyz = new Float32Array(neutral.xyz.length)
+            xyz.set(neutral.xyz)
+            ak.getMorphTarget(this.model.blendshape.value)?.apply(xyz, this.model.blendweight.value)
+            arkitMesh.vertices.data
+            arkitMesh.vertices.update(xyz)
+
+            // this updates the drawn faces
+            const flat = arkitMesh.flat as ARKitFlat
+            const { xyzFlat, fxyzFlat } = trianglesToFlatTriangles(neutral.fxyz, xyz)
+            flat.glVertex.update(xyzFlat)
+        }
 
         const [activeMesh, inactiveMesh] = this.model.isARKitActive.value
-            ? [this.pickMeshes[AR_MESH], this.pickMeshes[MH_MESH]]
-            : [this.pickMeshes[MH_MESH], this.pickMeshes[AR_MESH]]
-
+            ? [arkitMesh, this.pickMeshes[MH_MESH]]
+            : [this.pickMeshes[MH_MESH], arkitMesh]
+      
         // draw the active mesh as solid
         if (this.model.isTransparentActiveMesh.value) {
             gl.depthMask(false)

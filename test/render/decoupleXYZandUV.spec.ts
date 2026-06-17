@@ -6,7 +6,7 @@ use(chaiAlmost(0.00001))
 
 import { decoupleXYZandUV } from '../../src/render/RenderMesh'
 
-describe("RenderMesh", function () {
+describe("decoupleXYZandUV()", function () {
     it("converts quads to triangles (without UV)", function () {
         const vertex = new Float32Array([
             0, 0, 0,

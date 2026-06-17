@@ -1,4 +1,3 @@
-import { RenderMesh } from 'render/RenderMesh'
 import { FlatMesh } from './FlatMesh'
 import { Blendshape } from 'blendshapes/BlendShape'
 import { di } from 'lib/di'

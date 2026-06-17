@@ -15,16 +15,23 @@ import { OptionModel } from 'toad.js/appkit/OptionModel'
 
 import { TextModel } from 'toad.js/appkit/TextModel'
 import { Action } from 'toad.js/appkit/Action'
+import { Blendshape } from 'blendshapes/BlendShape'
+import { EnumModel } from 'toad.js/appkit/EnumModel'
+import { NumberModel } from 'toad.js/appkit/NumberModel'
 
 export class MorphToolModel {
     renderer?: MorphRenderer
     faceRenderer?: FaceRenderer
 
-    isARKitActive = new BooleanModel(true, { label: "MH / ARKit", local: "morphtool.arkit.active" })
-    isTransparentActiveMesh = new BooleanModel(true, { label: "Transparent active mesh", local: "morphtool.arkit.active-transparent" })
-    showBothMeshes = new BooleanModel(true, { label: "Show both meshes", local: "morphtool.show-both" })
-    showMapping = new BooleanModel(false, { label: "Show mapping", local: "morphtool.show-mapping" })
-    showAnimation = new BooleanModel(false, { label: "Animate", local: "morphtool.animate" })
+    readonly isARKitActive = new BooleanModel(true, { label: "MH / ARKit", local: "morphtool.arkit.active" })
+    readonly isTransparentActiveMesh = new BooleanModel(true, { label: "Transparent active mesh", local: "morphtool.arkit.active-transparent" })
+    readonly showBothMeshes = new BooleanModel(true, { label: "Show both meshes", local: "morphtool.show-both" })
+    readonly showMapping = new BooleanModel(false, { label: "Show mapping", local: "morphtool.show-mapping" })
+    readonly showAnimation = new BooleanModel(false, { label: "Animate", local: "morphtool.animate" })
+
+    readonly blendshape = new EnumModel(Blendshape.neutral, Blendshape, {label: "Blendshape", local: "morphtool.blendshape"})
+    readonly blendweight = new NumberModel(0, {label: "Blend Weight", local: "morphtool.blendweight", min: 0, max: 1, step: 0.05})
+
     // mhJawOpen = new NumberModel(0, {
     //     min: 0, max: 1, step: 0.01,
     //     label: "MH Jaw Open (pose)"

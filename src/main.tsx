@@ -52,6 +52,7 @@ import { BlazeTab } from 'mediapipe/BlazeTab'
 import { TableAdapter } from 'toad.js/table/adapter/TableAdapter'
 import { Display } from 'toad.js/viewkit/Display'
 import { Select } from 'toad.js/viewkit/Select'
+import { replaceChildren } from 'toad.jsx'
 
 export async function main() {
     try {
@@ -104,52 +105,50 @@ async function run() {
         />
     )
 
-    document.body.replaceChildren(
-        ...(
-            <>
-                <Tabs
-                    model={app.tabModel}
-                    style={{
-                        position: 'absolute',
-                        left: 0,
-                        width: '500px',
-                        top: 0,
-                        bottom: oiah,
-                    }}
-                >
-                    <FileTab app={app} />
-                    <MorphTab app={app} />
-                    <ProxyTab app={app} />
-                    {/* <PoseTab app={app} /> */}
-                    {/* <BlendShapeTab app={app} /> */}
-                    <MorphTool app={app} />
-                    <BlazeTab app={app} />
-                    <DevicesTab app={app} />
-                    {/* <ExpressionTab app={app} /> */}
-                    {/* <ChordataTab app={app} /> */}
-                </Tabs>
-                {glview}
-                <div
-                    style={{
-                        background: 'var(--tx-gray-50)',
-                        padding: '2px',
-                        paddingLeft: '8px',
-                        margin: 0,
-                        border: 'none',
-                        position: 'absolute',
-                        left: 0,
-                        right: 0,
-                        height: 'calc((12/16) * 1rem + 4px',
-                        bottom: 0,
-                        overflow: 'hidden',
-                    }}
-                >
-                    <ConnectButton connector={app.connector} />
-                    &nbsp;
-                    <Display model={app.status} />
-                </div>
-            </>
-        )
+    replaceChildren(document.body,
+        <>
+            <Tabs
+                model={app.tabModel}
+                style={{
+                    position: 'absolute',
+                    left: 0,
+                    width: '500px',
+                    top: 0,
+                    bottom: oiah,
+                }}
+            >
+                <FileTab app={app} />
+                <MorphTab app={app} />
+                <ProxyTab app={app} />
+                {/* <PoseTab app={app} /> */}
+                {/* <BlendShapeTab app={app} /> */}
+                <MorphTool app={app} />
+                <BlazeTab app={app} />
+                <DevicesTab app={app} />
+                {/* <ExpressionTab app={app} /> */}
+                {/* <ChordataTab app={app} /> */}
+            </Tabs>
+            {glview}
+            <div
+                style={{
+                    background: 'var(--tx-gray-50)',
+                    padding: '2px',
+                    paddingLeft: '8px',
+                    margin: 0,
+                    border: 'none',
+                    position: 'absolute',
+                    left: 0,
+                    right: 0,
+                    height: 'calc((12/16) * 1rem + 4px',
+                    bottom: 0,
+                    overflow: 'hidden',
+                }}
+            >
+                <ConnectButton connector={app.connector} />
+                &nbsp;
+                <Display model={app.status} />
+            </div>
+        </>
     )
 }
 

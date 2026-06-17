@@ -14,6 +14,9 @@ import { di } from 'lib/di'
 import { mat4 } from 'gl-matrix'
 import { deg2rad } from 'gl/algorithms/deg2rad'
 import { Table } from 'toad.js/table/Table'
+import { FormSelect } from 'toad.js/viewkit/FormSelect'
+import { Slider } from 'toad.js/viewkit/Slider'
+import { TextField } from 'toad.js/viewkit/TextField'
 
 // TODO
 // [ ] Tab.visibilityChange: improve the APIb
@@ -40,8 +43,10 @@ import { Table } from 'toad.js/table/Table'
  * Tool to morph face meshes.
  */
 export function MorphTool(props: { app: Application }) {
-    const faceRenderer = new FaceRenderer(di.get(ARKitBlendshapeMesh).preload())
     const model = new MorphToolModel()
+    // to render the animation
+    const faceRenderer = new FaceRenderer(di.get(ARKitBlendshapeMesh).preload())
+    // to render the editor
     const renderer = new MorphRenderer(props.app, model, faceRenderer)
     model.renderer = renderer
     model.faceRenderer = faceRenderer
@@ -61,6 +66,8 @@ export function MorphTool(props: { app: Application }) {
         }
         props.app.glview.invalidate()
     })
+    model.blendshape.signal.add(() => props.app.glview.invalidate())
+    model.blendweight.signal.add(() => props.app.glview.invalidate())
 
     return (
         <Tab
@@ -128,6 +135,12 @@ export function MorphTool(props: { app: Application }) {
                     <Button action={model.deleteMorphGroup} variant={ButtonVariant.NEGATIVE} />
                 </FormField>
                 <FormHelp model={model.morphGroups} />
+                <FormSelect model={model.blendshape} />
+                <FormLabel model={model.blendweight} />
+                <FormField>
+                    <Slider model={model.blendweight} />
+                    <TextField model={model.blendweight} />
+                </FormField>
 
                 {/* <FormSlider model={model.mhJawOpen}/>
                 <FormSlider model={model.externJawOpen}/> */}

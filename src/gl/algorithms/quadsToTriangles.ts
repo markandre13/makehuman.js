@@ -25,7 +25,7 @@ export function quadsToTriangles(quads: IndexBuffer): IndexBuffer {
         data[o++] = b[i + 2]!
         data[o++] = b[i + 3]!
 
-        i += 3
+        i += 4
     }
     return new IndexBuffer(quads.gl, data)
 }
