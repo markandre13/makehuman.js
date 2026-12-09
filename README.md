@@ -56,9 +56,8 @@ Notes on MediaPipe:
 ## How to build
 
 * npm install
-* npm run dev:prepare
-* npm run dev:build
-* npm run dev:serve (in another terminal)
+* npm start
+* npm run build (for a static build in dist/)
 
 ## Why?
 
@@ -247,16 +246,12 @@ class Proxy {
     # install packages
     npm install
 
-    # populate data directory
-    npm run dev:prepare
-
-    # run (in separate terminals)
-    npm run dev:build
-    npm run dev:serve
+    # populate data directory and run the development server
+    npm start
 ```
 
 ## Run single test
 
 ```sh
-    npm run dev:test --file=build/test/skeleton/Skeleton.spec.js
+    npm test --file=test/skeleton/Skeleton.spec.ts
 ```

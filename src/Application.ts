@@ -14,8 +14,8 @@ import { ChordataSettings } from "chordata/ChordataSettings"
 import { Skeleton } from "skeleton/Skeleton"
 import { RenderHandler } from 'render/RenderHandler'
 import { ORB } from "corba.js"
-import { ARKitFaceDevice, Backend, HolisticDevice, MediaPipeTask, Recorder, VideoCamera } from "net/makehuman_stub"
-import { FileSystem } from "net/fs_stub"
+import { ARKitFaceDevice_stub, Backend_stub, HolisticDevice_stub, MediaPipeTask_stub, Recorder_stub, VideoCamera_stub } from "net/makehuman_stub"
+import { FileSystem_stub } from "net/fs_stub"
 import { WsProtocol } from "corba.js/net/browser"
 import { Frontend_impl } from "net/Frontend_impl"
 import { BlendshapeModel } from "blendshapes/BlendshapeModel"
@@ -171,13 +171,13 @@ export class Application {
         initHistoryManager(this.tabModel)
 
         this.orb = new ORB()
-        this.orb.registerStubClass(Backend)
-        this.orb.registerStubClass(FileSystem)
-        this.orb.registerStubClass(VideoCamera)
-        this.orb.registerStubClass(MediaPipeTask)
-        this.orb.registerStubClass(Recorder)
-        this.orb.registerStubClass(ARKitFaceDevice)
-        this.orb.registerStubClass(HolisticDevice)
+        this.orb.registerStubClass(Backend_stub)
+        this.orb.registerStubClass(FileSystem_stub)
+        this.orb.registerStubClass(VideoCamera_stub)
+        this.orb.registerStubClass(MediaPipeTask_stub)
+        this.orb.registerStubClass(Recorder_stub)
+        this.orb.registerStubClass(ARKitFaceDevice_stub)
+        this.orb.registerStubClass(HolisticDevice_stub)
         this.orb.addProtocol(new WsProtocol())
         this.frontend = new Frontend_impl(this.orb, this.updateManager)
 

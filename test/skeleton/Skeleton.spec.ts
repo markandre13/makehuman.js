@@ -21,7 +21,7 @@ describe("Skeleton", function () {
     let humanMesh: HumanMesh
     let skeleton: Skeleton
 
-    this.beforeAll(function () {
+    beforeAll(function () {
         console.log("load skeleton")
         FileSystemAdapter.setInstance(new HTTPFSAdapter())
         human = new MorphManager()
@@ -35,7 +35,7 @@ describe("Skeleton", function () {
         console.log("loaded skeleton...")
     })
 
-    this.beforeEach(function() {
+    beforeEach(function() {
         skeleton.getBones().forEach(bone => {
             bone.matUserPoseRelative = mat4.create()
             bone.matUserPoseGlobal = undefined
@@ -368,7 +368,7 @@ describe("Skeleton", function () {
         expect(out).contains("\nbone toe5-1.R 15 10 5\n")
     })
 
-    xit("xxx", function () {
+    it.skip("xxx", function () {
         const obj = new WavefrontObj("data/3dobjs/base.obj")
         const humanMesh = new HumanMesh(new MorphManager(), obj)
         new Skeleton(humanMesh, "memory", {

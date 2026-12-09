@@ -1,9 +1,9 @@
 import { Application } from "Application"
 import { ConnectionState } from "net/ConnectionState"
-import { CaptureDeviceInfo, VideoCamera } from "net/makehuman"
-import { ARKitFaceDevice, CaptureDevice, HolisticDevice } from "net/makehuman_stub"
+import { CaptureDevice, CaptureDeviceInfo, VideoCamera } from "net/makehuman"
+import { ARKitFaceDevice_stub, HolisticDevice_stub } from "net/makehuman_stub"
 // FIX in corba.js: create classes suffixed with _skel and _stub
-import { ARKitFaceReceiver as ARKitFaceReceiver_skel, HolisticReceiver as HolisticReceiver_skel } from "../../net/makehuman_skel"
+import { ARKitFaceReceiver_skel, HolisticReceiver_skel } from "../../net/makehuman_skel"
 import { ORB } from "corba.js"
 import { isZero } from "gl/algorithms/isZero"
 import { OptionModel } from "toad.js/appkit/OptionModel"
@@ -48,10 +48,10 @@ export function makeCaptureDeviceModel(app: Application) {
     // update backend when camera changes
     devices.signal.add(async () => {
         // FIX in corba.ja: make setting null reference officila
-        if (currentDevice instanceof ARKitFaceDevice) {
+        if (currentDevice instanceof ARKitFaceDevice_stub) {
             currentDevice.receiver(undefined as any)
         }
-        if (currentDevice instanceof HolisticDevice) {
+        if (currentDevice instanceof HolisticDevice_stub) {
             currentDevice.receiver(undefined as any)
         }
 
@@ -61,13 +61,13 @@ export function makeCaptureDeviceModel(app: Application) {
         }
         const device = deviceInfo.device
         const orb = app.orb
-        if (device instanceof ARKitFaceDevice) {
+        if (device instanceof ARKitFaceDevice_stub) {
             currentDevice = device
             device.receiver(new ARKitFaceReceiver(orb, (blendshapes: Float32Array, transform: Float32Array, timestamp_ms: bigint) => {
                 app.blendshapeModel.set(blendshapes, transform, timestamp_ms)
             }))
         }
-        if (device instanceof HolisticDevice) {
+        if (device instanceof HolisticDevice_stub) {
             currentDevice = device
             device.receiver(new HolisticReceiver(orb, (face: Float32Array, pose: Float32Array, lhand: Float32Array, rhand: Float32Array, timestamp_ms: bigint) => {
                 app.blendshapeModel.set(face, null, timestamp_ms)

@@ -2,6 +2,7 @@
  * write human as it appears on start into human.usdc
  */
 
+/*
 import { FileSystemAdapter } from "filesystem/FileSystemAdapter"
 import { NodeJSFSAdapter } from "filesystem/NodeJSFSAdapter"
 import { di } from "lib/di"
@@ -44,3 +45,4 @@ const blendshapes = computeBlendshapes(morphManager, skeleton, humanMesh)
 const usdc = exportUSDCCore(humanMesh, blendshapes)
 
 writeFileSync("human.usdc", Buffer.from(usdc))
+*/

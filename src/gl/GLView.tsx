@@ -2,7 +2,7 @@ import { mat4, vec3 } from "gl-matrix"
 import type { Context } from "./input/Context"
 import type { InputHandler } from "./input/InputHandler"
 import { deg2rad } from "./algorithms/deg2rad"
-import { HTMLElementProps, ref, replaceChildren } from "toad.jsx"
+import { HTMLElementProps, makeRef, replaceChildren } from "toad.jsx"
 import { View } from "toad.js/viewkit/View"
 
 export interface GLViewProps extends HTMLElementProps {
@@ -27,13 +27,15 @@ export class GLView extends View {
         this.invalidate = this.invalidate.bind(this)
         this.paint = this.paint.bind(this)
 
+        const canvas = makeRef<HTMLCanvasElement>(), overlay = makeRef<HTMLElement>(), overlaySVG = makeRef<SVGElement>()
+
         replaceChildren(this, <>
             <canvas
-                set={ref(this, 'canvas')}
+                ref={canvas}
                 style={{ width: '100%', height: '100%' }}
             />
             <div
-                set={ref(this, 'overlay')}
+                ref={overlay}
                 style={{
                     position: 'absolute',
                     left: 0,
@@ -45,7 +47,7 @@ export class GLView extends View {
                 }}
             ></div>
             <svg
-                set={ref(this, 'overlaySVG')}
+                ref={overlaySVG}
                 style={{
                     position: 'absolute',
                     left: 0,
@@ -59,6 +61,9 @@ export class GLView extends View {
                 }}
             ></svg>
         </>)
+        this.canvas = canvas.current
+        this.overlay = overlay.current
+        this.overlaySVG = overlaySVG.current
         this.setupEventHandling()
         this.gl = this.canvas.getContext("webgl") as WebGL2RenderingContext
         if (this.gl === null) {
@@ -85,7 +90,7 @@ export class GLView extends View {
         const gl = this.gl
         gl.viewport(0, 0, this.canvas.width, this.canvas.height)
         const bg = this.ctx.background
-        gl.clearColor(bg[0], bg[1], bg[2], bg[3]);
+        gl.clearColor(bg[0], bg[1], bg[2], bg[3])
         gl.clearDepth(1.0)
         gl.enable(gl.DEPTH_TEST)
         gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)

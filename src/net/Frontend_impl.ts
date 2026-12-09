@@ -1,7 +1,7 @@
 import { ORB } from "corba.js"
 import { Backend, Recorder } from "net/makehuman"
 import { FileSystem } from "net/fs"
-import { Frontend as Frontend_skel } from "net/makehuman_skel"
+import { Frontend_skel } from "net/makehuman_skel"
 import { UpdateManager } from "UpdateManager"
 import { handleChordata } from "chordata/chordata"
 import { ValueModel } from "toad.js/appkit/ValueModel"

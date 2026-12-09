@@ -8,7 +8,7 @@ import { FileSystemAdapter } from '../../src/filesystem/FileSystemAdapter'
 import { HTTPFSAdapter } from '../../src/filesystem/HTTPFSAdapter'
 
 describe("Modifier", function() {
-    this.beforeAll(function () {
+    beforeAll(function () {
         FileSystemAdapter.setInstance(new HTTPFSAdapter())
     })
 

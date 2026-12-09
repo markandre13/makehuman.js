@@ -1,7 +1,7 @@
 import { ConnectionState } from "net/ConnectionState"
 import { Frontend_impl } from "./Frontend_impl"
-import { Backend } from "./makehuman_stub"
-import { FileSystem } from "./fs_stub"
+import { Backend_stub } from "./makehuman_stub"
+import { FileSystem_stub } from "./fs_stub"
 import { ORB } from "corba.js"
 import { di } from "lib/di"
 import { Signal } from "toad.js/reactive/Signal"
@@ -36,9 +36,9 @@ export class Connector {
             const backendObject = this.frontend._orb.stringToObject(`corbaname::${this.hostname.value}:${this.port.value}#Backend`)
             const filesystemObject = this.frontend._orb.stringToObject(`corbaname::${this.hostname.value}:${this.port.value}#FileSystem`)
 
-            const backend = Backend.narrow(await backendObject)
+            const backend = Backend_stub.narrow(await backendObject)
             this.frontend.backend = backend
-            this.frontend.filesystem = FileSystem.narrow(await filesystemObject)
+            this.frontend.filesystem = FileSystem_stub.narrow(await filesystemObject)
             this.frontend.recorder.value = await backend.recorder()
 
             // FIXME: only switch to NOT_CONNECT when the exeption indicates a connection loss

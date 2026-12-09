@@ -8,7 +8,7 @@ import { TargetRef } from '../../src/modifier/TargetRef'
 import { UniversalModifier } from '../../src/modifier/UniversalModifier'
 
 describe("Modifier", function() {
-    this.beforeAll(function () {
+    beforeAll(function () {
         FileSystemAdapter.setInstance(new HTTPFSAdapter())
     })
     it("initialize UniversalModifier from JSON", () => {

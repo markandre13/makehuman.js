@@ -3,12 +3,12 @@ import { MorphGroupDB } from './MorphGroupDB'
 import { di } from 'lib/di'
 import { Application } from 'Application'
 import { Connector } from 'net/Connector'
-import { ARKitFaceDevice, Backend } from 'net/makehuman_stub'
+import { ARKitFaceDevice_stub, Backend_stub } from "net/makehuman_stub"
 import { CaptureDeviceType } from 'net/makehuman'
 
 import { ConnectionState } from 'net/ConnectionState'
 import { FaceRenderer } from './FaceRenderer'
-import { ARKitFaceReceiver as ARKitFaceReceiver_skel } from "../net/makehuman_skel"
+import { ARKitFaceReceiver_skel } from "../net/makehuman_skel"
 import { ORB } from 'corba.js'
 import { BooleanModel } from 'toad.js/appkit/BooleanModel'
 import { OptionModel } from 'toad.js/appkit/OptionModel'

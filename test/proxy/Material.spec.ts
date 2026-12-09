@@ -9,7 +9,7 @@ import { HTTPFSAdapter } from '../../src/filesystem/HTTPFSAdapter'
 import { loadMaterial } from '../../src/proxy/Material'
 
 describe("Material", function () {
-    this.beforeAll(function () {
+    beforeAll(function () {
         FileSystemAdapter.setInstance(new HTTPFSAdapter())
     })
 

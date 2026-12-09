@@ -15,11 +15,6 @@
     <link rel="stylesheet" type="text/css" href="style/tx-static.css" />
     <link rel="stylesheet" type="text/css" href="style/tx-dark.css" />
     <link rel="stylesheet" type="text/css" href="style/tx.css" />
-    <script>
-        function run() {
-            import("./dist/makehuman.js")
-        }
-    </script>
     <style>
         @keyframes fade {
             from { color: var(--tx-gray-700) }
@@ -36,7 +31,8 @@
     <meta http-equiv="X-Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'none'"/> -->
 </head>
 
-<body onload="run()">
+<body>
+    <script type="module" src="./src/main.tsx"></script>
     <div style="
     display: flex;
     position: absolute;

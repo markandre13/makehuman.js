@@ -21,7 +21,7 @@ import {  mat42float32array  } from "../../src/gl/shaders/ShaderColored"
 import { matrix2euler } from "../../src/gl/algorithms/euler"
 
 describe("class BiovisionHierarchy", function () {
-    this.beforeAll(function () {
+    beforeAll(function () {
         FileSystemAdapter.setInstance(new HTTPFSAdapter())
     })
     it("load data/poseunits/face-poseunits.bvh", function () {

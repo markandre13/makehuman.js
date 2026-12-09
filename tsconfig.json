@@ -2,8 +2,8 @@
     "compilerOptions": {
         "outDir": "build",
         "target": "es2024",
-        "module": "commonjs",
-        "moduleResolution": "node",
+        "module": "esnext",
+        "moduleResolution": "bundler",
         "traceResolution": false,
         "lib": [
             "ESNext",
@@ -12,18 +12,19 @@
         ],
         "types": [
             "node",
-            "mocha",
+            "vitest/globals",
             "chai",
             "chai-almost",
             "chai-string"
         ],
-        "baseUrl": "src",
+        "paths": {
+            "*": ["./src/*"]
+        },
         "incremental": false,
         "jsx": "react-jsx",
         "jsxImportSource": "toad.jsx",
         "esModuleInterop": true,
         "experimentalDecorators": true,
-        "downlevelIteration": true,
         "strict": true,
         "strictNullChecks": true,
         "allowJs": false,

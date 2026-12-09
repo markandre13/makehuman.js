@@ -5,7 +5,7 @@ import { HTTPFSAdapter } from '../../src/filesystem/HTTPFSAdapter'
 import { StringToLine } from '../../src/lib/StringToLine'
 
 describe("class StringToLine", function() {
-    this.beforeAll(function () {
+    beforeAll(function () {
         FileSystemAdapter.setInstance(new HTTPFSAdapter())
     })
     it("empty", () => {

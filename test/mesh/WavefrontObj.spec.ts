@@ -10,7 +10,7 @@ import { HTTPFSAdapter } from '../../src/filesystem/HTTPFSAdapter'
 
 // http://paulbourke.net/dataformats/obj/
 describe("class WavefrontOBJ", function () {
-    this.beforeAll(function () {
+    beforeAll(function () {
         FileSystemAdapter.setInstance(new HTTPFSAdapter())
     })
     it.only("can parse base.obj without throwing an exception", function() {

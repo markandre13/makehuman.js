@@ -24,7 +24,7 @@ import { WavefrontObj } from '../../src/mesh/WavefrontObj'
 // this implementation with the results from Makehuman 1.2.0.
 
 describe("Proxy", function () {
-    this.beforeAll(function () {
+    beforeAll(function () {
         FileSystemAdapter.setInstance(new HTTPFSAdapter())
     })
 
@@ -69,7 +69,7 @@ describe("Proxy", function () {
     })
 
     // okay, since this gives the same result, maybe either 
-    xit("i feed makehuman.js basemesh into the teeth python proxy, check if makehuman.js gives the same result", function () {
+    it.skip("i feed makehuman.js basemesh into the teeth python proxy, check if makehuman.js gives the same result", function () {
         const proxy = loadProxy(humanMesh, "data/teeth/teeth_base/teeth_base.mhclo", ProxyType.Clothes)
         const coords = proxy.getCoords(new Float32Array(jaw_open_base_mesh))
         expect(coords.length).to.equal(jaw_open_proxy_teeth_base.length)
